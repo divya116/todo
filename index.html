@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To Do App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>My To Do App</h1>
+            <button id="settingsBtn" class="settings-btn" title="Settings">⚙️</button>
+        </header>
+        
+        <main>
+            <div class="add-task-section">
+                <input type="text" id="taskInput" placeholder="Add a new task..." maxlength="200">
+                <button id="addTaskBtn">Add Task</button>
+            </div>
+            
+            <div class="tasks-container" id="tasksContainer">
+                <!-- Tasks will be dynamically generated here -->
+            </div>
+            
+            <div class="empty-state" id="emptyState">
+                <p>No tasks yet. Add your first task above!</p>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>AI Settings</h2>
+                <button class="modal-close" id="closeSettingsModal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="apiEndpoint">Azure AI Endpoint:</label>
+                    <input type="url" id="apiEndpoint" placeholder="https://your-endpoint.openai.azure.com/" required>
+                    <small>Your Azure OpenAI endpoint URL</small>
+                </div>
+                <div class="form-group">
+                    <label for="apiKey">API Key:</label>
+                    <input type="password" id="apiKey" placeholder="Enter your API key" required>
+                    <small>Your Azure OpenAI API key</small>
+                </div>
+                <div class="form-group">
+                    <label for="modelName">Model Name:</label>
+                    <input type="text" id="modelName" placeholder="gpt-35-turbo" value="gpt-35-turbo">
+                    <small>The deployed model name in Azure</small>
+                </div>
+                <div class="form-actions">
+                    <button id="testConnection" class="btn-secondary">Test Connection</button>
+                    <button id="saveSettings" class="btn-primary">Save Settings</button>
+                </div>
+                <div id="connectionStatus" class="connection-status"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
